@@ -36,13 +36,11 @@
 
 ## 界面
 
-**记忆管理页** —— 分类树可折叠，按作用域 / 级别 / 标签 / 时间筛选，点卡片只读预览。
+<p align="center">
+  <a href="docs/screenshots/main.png"><img src="docs/screenshots/main-thumb.png" alt="记忆管理页" width="48%"></a> <a href="docs/screenshots/create.png"><img src="docs/screenshots/create-thumb.png" alt="新建记忆" width="48%"></a>
+</p>
 
-![记忆管理页](docs/screenshots/main.png)
-
-**新建记忆** —— 作用域、注入级别、有效期、分类，一次设好。
-
-![新建记忆](docs/screenshots/create.png)
+<p align="center"><sub>记忆管理页 · 分类树 / 筛选 / 只读预览　　新建记忆 · 作用域 / 级别 / 有效期 / 分类</sub></p>
 
 ---
 
