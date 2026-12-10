@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Memory",
+    "description": "Layered long-term memory: global / workspace / session scopes, three injection levels, managed from a sidebar page.",
+    "detail": "docs/DETAIL.md"
+  }
+}

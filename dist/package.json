@@ -1,0 +1,40 @@
+{
+  "name": "dsh-memory-lite",
+  "version": "0.1.0",
+  "description": "Layered long-term memory for DeepSeek Harness: recursive categories, three scopes, three injection levels, expiry, AI tidy.",
+  "license": "MIT",
+  "author": "wenshui330",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wenshui330/dsh-memory-lite.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

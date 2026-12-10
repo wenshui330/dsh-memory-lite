@@ -21,5 +21,23 @@
   "homepage": "https://github.com/wenshui330/dsh-memory-lite#readme",
   "bugs": {
     "url": "https://github.com/wenshui330/dsh-memory-lite/issues"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./dist/locale/*.json",
+    "./icon": "./dist/icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dist/cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
   }
 }

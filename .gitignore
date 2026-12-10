@@ -1,5 +1,4 @@
 node_modules/
-dist/
 .verify-dist/
 *.log
 .DS_Store

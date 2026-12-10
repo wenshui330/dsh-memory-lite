@@ -10,7 +10,7 @@ import { readFileSync, rmSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildInto } from './build.mjs'
-import { sha256 } from './util.mjs'
+import { readTree, sha256 } from './util.mjs'
 import { makeZip } from './zip.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
@@ -46,6 +46,26 @@ for (const released of manifest.files) {
 }
 for (const current of built.files) {
   if (!releasedByPath.has(current.path)) fail(`发布包里缺少源码文件：${current.path}`)
+}
+
+// 提交进仓库的 dist/ 是 git 安装时真正被装走的那份，必须与构建结果一致
+const COMMITTED = join(ROOT, 'dist')
+if (!existsSync(COMMITTED)) {
+  fail('dist/ 不存在：仓库根通过 exports 指向它，git 安装依赖这份构建产物')
+} else {
+  const committed = readTree(COMMITTED)
+  const committedByPath = new Map(committed.map(entry => [entry.path, entry]))
+  for (const current of built.files) {
+    const shipped = committedByPath.get(current.path)
+    if (!shipped) {
+      fail(`dist/ 里缺少 ${current.path}`)
+      continue
+    }
+    if (shipped.sha256 !== current.sha256) fail(`dist/${current.path} 与源码构建结果不一致（忘了重新构建？）`)
+  }
+  for (const shipped of committed) {
+    if (!builtByPath.has(shipped.path)) fail(`dist/ 里多出 ${shipped.path}`)
+  }
 }
 
 // 用当前源码重新压一次，压缩包的哈希也必须一样

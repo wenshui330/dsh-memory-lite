@@ -47,11 +47,12 @@
 ## 安装
 
 ```text
-预编译包：从 Releases 下载 dsh-memory-lite-0.1.0.zip，解压后
-          DSH → 设置 → 插件 → 添加插件 → 选该目录
+npm：     dsh plugin --profile web add dsh-memory-lite
 
-从源码：  npm run build
-          dsh plugin --profile web add ./dist
+GitHub：  dsh plugin --profile web add https://github.com/wenshui330/dsh-memory-lite
+
+离线包：  从 Releases 下载 dsh-memory-lite-0.1.0.zip，解压后
+          DSH → 设置 → 插件 → 添加插件 → 选该目录
 ```
 
 ## 使用
