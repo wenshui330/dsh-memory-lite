@@ -26,6 +26,7 @@ function distManifest(rootPackage) {
     license: rootPackage.license,
     author: rootPackage.author,
     repository: rootPackage.repository,
+    keywords: rootPackage.keywords,
     type: 'module',
     exports: {
       '.': './index.js',
@@ -34,7 +35,7 @@ function distManifest(rootPackage) {
       './icon': './icon.svg',
       './package.json': './package.json',
     },
-    files: ['index.js', 'client.js', 'lib', 'locale', 'docs', 'cordis.patch.yml', 'icon.svg', 'LICENSE'],
+    files: ['index.js', 'client.js', 'lib', 'locale', 'docs', 'cordis.patch.yml', 'icon.svg', 'LICENSE', 'README.md'],
     dsh: {
       bundle: { patch: './cordis.patch.yml' },
       client: { platform: 'web', inject: ['@deepseek-ai/dsh-client-ui-slots'] },
@@ -58,8 +59,9 @@ export function buildInto(outDir) {
     writeFileSync(target, normalizeBytes(readFileSync(join(SRC, rel))))
   }
 
-  // LICENSE 也进包（分发要求）
+  // LICENSE 与 README 也进包（分发要求 + npm 页面需要 README）
   writeFileSync(join(outDir, 'LICENSE'), normalizeBytes(readFileSync(LICENSE)))
+  writeFileSync(join(outDir, 'README.md'), normalizeBytes(readFileSync(join(ROOT, 'README.md'))))
 
   writeFileSync(
     join(outDir, 'package.json'),

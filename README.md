@@ -12,9 +12,9 @@
 
 | 项目版本 | 适配 DSH 内核 | 验证环境 |
 | --- | --- | --- |
-| 0.1.0 | 0.2.2-rc.5 | Windows 11 x64 / DSH Desktop 0.2.2-rc.5 |
+| 0.1.1 | 0.2.2-rc.5 | Windows 11 x64 / DSH Desktop 0.2.2-rc.5 |
 
-##### 更新时间：2026-12-10 19:40:00 UTC+8
+##### 更新时间：2026-12-10 21:05:00 UTC+8
 
 ---
 
@@ -51,7 +51,7 @@ npm：     dsh plugin --profile web add dsh-memory-lite
 
 GitHub：  dsh plugin --profile web add https://github.com/wenshui330/dsh-memory-lite
 
-离线包：  从 Releases 下载 dsh-memory-lite-0.1.0.zip，解压后
+离线包：  从 Releases 下载 dsh-memory-lite-0.1.1.zip，解压后
           DSH → 设置 → 插件 → 添加插件 → 选该目录
 ```
 
@@ -80,10 +80,9 @@ npm run pack     # 重新出 release/*.zip 与 manifest.json
 npm run verify   # 校验「源码自编译」与「预编译包」逐字节一致
 ```
 
-```text
-treeHash   42a5ea7b75da4af68399b4cc02f5284e986807b5d71a74adcf8258ef4a4f7e0f
-压缩包     42ade2537952a40ae6962ce33ac943a63c0710ea6cdcd2421b689c9110f8b461
-```
+README 本身也打进包里，所以这里不写死哈希——否则哈希会自我引用、永远对不上。
+实际值看 `release/manifest.json`（`treeHash` + 逐文件 `sha256` + `archive.sha256`），
+`npm run verify` 会把这次构建的结果与它逐字对照后打印出来。
 
 构建是确定性的（LF 归一、路径排序、ZIP 固定时间戳），任何人都能复现同一个哈希。
 

@@ -1,18 +1,23 @@
 {
   "name": "dsh-memory-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "algorithm": "sha256",
-  "treeHash": "42a5ea7b75da4af68399b4cc02f5284e986807b5d71a74adcf8258ef4a4f7e0f",
+  "treeHash": "067a9a2c70a9a202fb0ae38db2d313b52b0803f34477fb7143b002f038e2fe0f",
   "archive": {
-    "path": "release/dsh-memory-lite-0.1.0.zip",
-    "sha256": "42ade2537952a40ae6962ce33ac943a63c0710ea6cdcd2421b689c9110f8b461",
-    "bytes": 155791
+    "path": "release/dsh-memory-lite-0.1.1.zip",
+    "sha256": "985a9fc55d1c4788a4cc94d68e7f61578148ad84e9b931c62cfa366b8bb28175",
+    "bytes": 159840
   },
   "files": [
     {
       "path": "LICENSE",
       "sha256": "7fe74b56878fc381772e133bd217af469c08b263e49292f0d560977c3a7d815b",
       "bytes": 1067
+    },
+    {
+      "path": "README.md",
+      "sha256": "641f119a873a74c36ef1016fa1b6c51ef71ea706455bf49b37e2ce9bdd2fe4e9",
+      "bytes": 3771
     },
     {
       "path": "client.js",
@@ -71,8 +76,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "9c64522113d5b894c72728d6601aa5cd6999bae8512d3f28b3dbf76ce246013d",
-      "bytes": 889
+      "sha256": "cfeb1546d36294f96bbb1c84c4b445f692433bff14257d52063522e048d1e388",
+      "bytes": 1029
     }
   ]
 }
