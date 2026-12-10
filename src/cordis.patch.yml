@@ -1,0 +1,11 @@
+# dsh-memory-lite — profile layer.
+#
+# Host half: memory store, system-prompt injection, memory_* tools, admin API.
+# Client half: the sidebar entry and the management page.
+#
+# Disable without uninstalling (in the profile's own cordis.patch.yml):
+#   - id: dsh-memory-lite
+#     disabled: true
+- insert:
+    - id: dsh-memory-lite
+      name: dsh-memory-lite
