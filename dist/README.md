@@ -12,9 +12,9 @@
 
 | 项目版本 | 适配 DSH 内核 | 验证环境 |
 | --- | --- | --- |
-| 0.1.1 | 0.2.2-rc.5 | Windows 11 x64 / DSH Desktop 0.2.2-rc.5 |
+| 0.1.2 | 0.2.2-rc.5 | Windows 11 x64 / DSH Desktop 0.2.2-rc.5 |
 
-##### 更新时间：2026-12-10 21:05:00 UTC+8
+##### 更新时间：2026-12-13 12:40:00 UTC+8
 
 ---
 
@@ -51,7 +51,7 @@ npm：     dsh plugin --profile web add dsh-memory-lite
 
 GitHub：  dsh plugin --profile web add https://github.com/wenshui330/dsh-memory-lite
 
-离线包：  从 Releases 下载 dsh-memory-lite-0.1.1.zip，解压后
+离线包：  从 Releases 下载 dsh-memory-lite-0.1.2.zip，解压后
           DSH → 设置 → 插件 → 添加插件 → 选该目录
 ```
 
@@ -87,6 +87,22 @@ README 本身也打进包里，所以这里不写死哈希——否则哈希会�
 构建是确定性的（LF 归一、路径排序、ZIP 固定时间戳），任何人都能复现同一个哈希。
 
 ---
+
+## 本地接口
+
+管理页有个只在回环地址上监听的 HTTP 路由（`/dsh-memory-lite/api`）。它不接受网页的跨站调用：
+
+- 每个请求都必须带 `x-dsh-memory-lite` 标记头。自定义头会触发 CORS 预检，而路由不应答预检，
+  所以浏览器里的 `<img>`、`<form>`、`fetch` 都拿不到响应，写操作也到不了；
+- `Sec-Fetch-Site` 存在时必须是 `same-origin` 或 `none`；
+- 来源必须是回环地址，`Host` 也必须是回环（挡 DNS rebinding）；
+- 导出走同源 `fetch` 取 blob，不再用 `window.open`。
+
+命令行调试时带上标记头即可：
+
+```bash
+curl -H 'x-dsh-memory-lite: 1' http://127.0.0.1:<端口>/dsh-memory-lite/api
+```
 
 ## 注意
 

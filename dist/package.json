@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory-lite",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Layered long-term memory for DeepSeek Harness: recursive categories, three scopes, three injection levels, expiry, AI tidy.",
   "license": "MIT",
   "author": "wenshui330",

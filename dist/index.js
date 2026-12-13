@@ -80,8 +80,18 @@ function defaultConfig(config) {
   }
 }
 
-/** 只接受本机、且带自有标记头的请求：跨站请求会先被 CORS 预检拦掉。 */
+/**
+ * 只接受本机、且带自有标记头的请求。
+ *
+ * 标记头必须出现在每一个请求上：自定义头会触发 CORS 预检，而这里不应答预检，
+ * 所以浏览器里任何一个跨站页面（<img>、<form>、fetch 都算）都拿不到响应，
+ * 写操作更到不了这里。Sec-Fetch-Site 是第二道锁：老浏览器不发这个头，发了就必须是
+ * same-origin / none。
+ */
 function isTrustedRequest(request) {
+  if (!String(request?.headers?.[API_HEADER] ?? '')) return false
+  const site = String(request?.headers?.['sec-fetch-site'] ?? '')
+  if (site && site !== 'same-origin' && site !== 'none') return false
   const address = request?.socket?.remoteAddress ?? ''
   if (!LOOPBACK.has(address)) return false
   const host = String(request?.headers?.host ?? '')
@@ -408,10 +418,6 @@ export function apply(ctx, rawConfig) {
           }
           if (request.method !== 'POST') {
             sendJson(response, { ok: false, error: '只支持 GET / POST' }, 405)
-            return
-          }
-          if (!String(request.headers[API_HEADER] ?? '')) {
-            sendJson(response, { ok: false, error: '缺少请求标记' }, 403)
             return
           }
           const raw = await readBody(request)

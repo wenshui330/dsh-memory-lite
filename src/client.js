@@ -547,13 +547,17 @@ window.__ModuleLoader__.load({
 
       let apiBase = API
       async function call(query, init) {
+        const options = {
+          ...init,
+          headers: { ...(init?.headers ?? {}), 'x-dsh-memory-lite': '1' },
+        }
         let response
         try {
-          response = await fetch(apiBase + query, init)
+          response = await fetch(apiBase + query, options)
         } catch (error) {
           if (apiBase === API) {
             apiBase = API.replace(/^\//, '')
-            response = await fetch(apiBase + query, init)
+            response = await fetch(apiBase + query, options)
           } else {
             throw error
           }
@@ -1546,8 +1550,22 @@ window.__ModuleLoader__.load({
           })
         }
 
-        function exportAll() {
-          window.open(apiBase + '?op=export', '_blank')
+        async function exportAll() {
+          try {
+            const response = await fetch(apiBase + '?op=export', { headers: { 'x-dsh-memory-lite': '1' } })
+            if (!response.ok) return
+            const blob = await response.blob()
+            const url = URL.createObjectURL(blob)
+            const link = document.createElement('a')
+            link.href = url
+            link.download = 'dsh-memory-lite.json'
+            document.body.appendChild(link)
+            link.click()
+            link.remove()
+            setTimeout(() => URL.revokeObjectURL(url), 1000)
+          } catch {
+            // 导出失败就保持原样
+          }
         }
 
         async function importFile(event) {

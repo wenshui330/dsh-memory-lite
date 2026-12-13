@@ -1,12 +1,12 @@
 {
   "name": "dsh-memory-lite",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "algorithm": "sha256",
-  "treeHash": "067a9a2c70a9a202fb0ae38db2d313b52b0803f34477fb7143b002f038e2fe0f",
+  "treeHash": "6852df23c3cb845898f0b401e94e97dbaef78abb7490ffb16eaa5d64eaaebdee",
   "archive": {
-    "path": "release/dsh-memory-lite-0.1.1.zip",
-    "sha256": "985a9fc55d1c4788a4cc94d68e7f61578148ad84e9b931c62cfa366b8bb28175",
-    "bytes": 159840
+    "path": "release/dsh-memory-lite-0.1.2.zip",
+    "sha256": "43bf03eaad3b4092c02f07326c96f627484c75c9bab75a1717a9323a7fac4a2e",
+    "bytes": 161611
   },
   "files": [
     {
@@ -16,13 +16,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "641f119a873a74c36ef1016fa1b6c51ef71ea706455bf49b37e2ce9bdd2fe4e9",
-      "bytes": 3771
+      "sha256": "9b8e2801a103446d80fd21c62dbf0d217707369fe69079bec5fab83b1f9210a7",
+      "bytes": 4485
     },
     {
       "path": "client.js",
-      "sha256": "97cf69f783dbc409f4a920f597ba50ac9cc089c6343bd1094f24c69d470a2c05",
-      "bytes": 85246
+      "sha256": "bfcfce2a550e18fa70ccf4eed3921c64b41644b311df58619413e3eb16a45ca8",
+      "bytes": 85953
     },
     {
       "path": "cordis.patch.yml",
@@ -41,8 +41,8 @@
     },
     {
       "path": "index.js",
-      "sha256": "7da0a1e6e3dcfe3f66e292815d6b8ebf4957a5288e1be31007f2d1d269ee78d3",
-      "bytes": 27287
+      "sha256": "d7583390953668c543040aba9558bef3110e7c8ed1a3ab7f90c9391c6db983ba",
+      "bytes": 27637
     },
     {
       "path": "lib/classify.js",
@@ -76,7 +76,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "cfeb1546d36294f96bbb1c84c4b445f692433bff14257d52063522e048d1e388",
+      "sha256": "845fc3b357f4b710b81e331239a5ce58331ff6637d4657e604161c9ff6da0164",
       "bytes": 1029
     }
   ]
